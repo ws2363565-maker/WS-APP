@@ -544,7 +544,7 @@ let novo=false;
 el('lgt').onclick=()=>{novo=!novo;el('lgb').textContent=novo?'Criar conta':'Entrar';el('lgt').textContent=novo?'Já tem conta? Entrar':'Ainda não tem conta? Cadastre-se';el('lgm').textContent=''};
 el('lgf').onsubmit=async e=>{e.preventDefault();el('lgb').disabled=true;el('lgm').textContent='Aguarde…';
 const c={email:el('lge').value.trim(),password:el('lgs').value};
-try{const {data,error}=novo?await db.auth.signUp({...c,options:{emailRedirectTo:location.origin+location.pathname}}):await db.auth.signInWithPassword(c);
+try{const {data,error}=novo?await db.auth.signUp({...c,options:{emailRedirectTo:'https://new-file-0887dd.netlify.app'}}):await db.auth.signInWithPassword(c);
 el('lgm').textContent=error?({'Invalid login credentials':'E-mail ou senha incorretos.','Email not confirmed':'Confirme seu e-mail antes de entrar.'}[error.message]||error.message):(novo&&!data.session?'Verifique seu e-mail para confirmar a conta.':'')}
 catch(x){el('lgm').textContent='Não foi possível conectar.'}
 el('lgb').disabled=false};
