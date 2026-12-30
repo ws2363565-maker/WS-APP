@@ -481,7 +481,6 @@ window.nuvem=()=>{marca('pendente','1');clearTimeout(timer);timer=setTimeout(env
 try{localStorage.bio=JSON.stringify(d)}catch(e){}
 const f=g('fd');if(f)f.remove();if(d.fundo)fundo(d.fundo);
 ir('i');modelo();tela.remove();
-const b=document.createElement('button');b.type='button';b.textContent='Sair';b.onclick=sair;document.querySelector('nav').appendChild(b);
 if(!linha||pend)window.nuvem()};
 g('ver').onclick=()=>{const c=g('se'),m=c.type==='password';c.type=m?'text':'password';g('ver').textContent=m?'Ocultar':'Mostrar'};
 g('alt').onclick=()=>{novo=!novo;g('en').textContent=novo?'Criar conta':'Entrar';g('pq').textContent=novo?'Já tem uma conta?':'Ainda não tem uma conta?';g('alt').textContent=novo?'Entrar':'Cadastre-se';g('lm').textContent=''};
@@ -498,5 +497,4 @@ finally{g('en').disabled=false}};
 if(sb)sb.auth.getSession().then(({data})=>{if(data.session)entrar(data.session.user)}).catch(()=>{});
 })();
 </script>
-<style>#nl-badge-frame{transform:scale(.6)!important;transform-origin:bottom right!important}</style>
 </body></html>
