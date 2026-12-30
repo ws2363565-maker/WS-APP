@@ -481,8 +481,26 @@ window.nuvem=()=>{marca('pendente','1');clearTimeout(timer);timer=setTimeout(env
 try{localStorage.bio=JSON.stringify(d)}catch(e){}
 const f=g('fd');if(f)f.remove();if(d.fundo)fundo(d.fundo);
 ir('i');modelo();tela.remove();
-const b=document.createElement('button');b.type='button';b.textContent='Sair';b.onclick=sair;document.querySelector('nav').appendChild(b);
 if(!linha||pend)window.nuvem()};
+const no=(tag,texto)=>{const e=document.createElement(tag);e.textContent=texto;return e};
+const quando=v=>v?new Date(v).toLocaleString('pt-BR'):'nunca';
+const linkBio=async dados=>{if(!dados||!dados.nome)return'';const o={};K.forEach(k=>{if(dados[k])o[k]=dados[k]});
+if(/^data:image/.test(dados.foto||''))try{const im=new Image();im.src=dados.foto;await im.decode();const c=document.createElement('canvas');c.width=c.height=112;c.getContext('2d').drawImage(im,0,0,112,112);o.foto=c.toDataURL('image/jpeg',.6)}catch(e){}
+return location.href.split(/[?#]/)[0]+'?'+encodeURIComponent(String(dados.nome).trim().replace(/\s+/g,'-'))+'#p='+encodeURIComponent(JSON.stringify(o))};
+const verUsuarios=async()=>{let s=g('usuarios');if(!s){s=no('div','');s.id='usuarios';g('box').appendChild(s)}
+s.replaceChildren(no('h3','👀 Usuários'),no('p','Carregando...'));
+try{const{data,error}=await sb.rpc('ceo_usuarios');if(error)throw error;
+s.replaceChildren(no('h3','👀 Usuários'),no('p',data.length?'Contas cadastradas: '+data.length:'Esta conta não está liberada como CEO no Supabase.'));
+data.forEach(u=>{const c=no('div','');c.style.cssText='text-align:left;margin:6px 0;padding:8px 10px;font-size:13px;line-height:1.35;border:1px solid #ff4a4a;border-radius:10px;background:#1a0606;overflow-wrap:anywhere';
+const m=Math.floor(+(u.dados||{}).mod),t=TM[m-201]||{101:['Trans','#5bcefa','#f5a9b8',['🏳️‍⚧️']],102:['CEO','#ff1a1a','#8b0000',['🏴‍☠️']],103:['Ouro','#ffc928','#e0101c',['👑']]}[m];
+if(t){c.style.borderColor=t[1];c.style.borderWidth='2px';c.style.background='linear-gradient(135deg,'+t[1]+'66,#000d 55%,'+t[2]+'66)'}
+c.append(no('div',t?t[3][0]+' Tema: '+t[0]:'Sem tema'),no('b',u.nome||String(u.email).split('@')[0]),no('div',u.email),no('div','Criou a conta: '+quando(u.criado_em)),no('div','Último login: '+quando(u.ultimo_login)));s.appendChild(c);
+linkBio(u.dados).then(url=>{if(!url){c.appendChild(no('div','Ainda não criou a bio.'));return}
+const a=no('a','🔗 Abrir a bio');a.href=url;a.target='_blank';a.rel='noopener';a.style.cssText='display:inline-block;margin:6px 6px 0 0;padding:5px 10px;font-size:13px';
+const cp=no('button','Copiar link');cp.type='button';cp.style.cssText='margin-top:6px;padding:5px 10px;font-size:13px;border-radius:20px';cp.onclick=async()=>{try{await navigator.clipboard.writeText(url);cp.textContent='Link copiado!'}catch(e){prompt('Copie o link:',url)}};c.append(a,cp)})});
+const r=no('button','Atualizar');r.type='button';r.onclick=verUsuarios;s.appendChild(r)}
+catch(e){s.replaceChildren(no('h3','👀 Usuários'),no('p','Não consegui carregar. Confira o SQL no Supabase.'))}};
+document.addEventListener('click',e=>{if(uid&&e.target.closest('[data-t="p"]'))verUsuarios()});
 g('ver').onclick=()=>{const c=g('se'),m=c.type==='password';c.type=m?'text':'password';g('ver').textContent=m?'Ocultar':'Mostrar'};
 g('alt').onclick=()=>{novo=!novo;g('en').textContent=novo?'Criar conta':'Entrar';g('pq').textContent=novo?'Já tem uma conta?':'Ainda não tem uma conta?';g('alt').textContent=novo?'Entrar':'Cadastre-se';g('lm').textContent=''};
 g('lf').onsubmit=async e=>{e.preventDefault();const m=g('lm');
