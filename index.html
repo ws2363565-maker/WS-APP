@@ -562,18 +562,5 @@ html body #vb{left:19%;width:62%;top:91.8%;height:6%;background:linear-gradient(
 <style>html body .topo h1.fogo{background:none!important;animation:none!important;filter:none!important;padding:0;margin:0;flex:0 1 190px;min-width:0;line-height:0}h1.fogo .logo{display:block;width:100%;height:auto;filter:drop-shadow(0 0 6px #000)}</style>
 <style>html body .wsn>span:last-child{color:transparent!important;-webkit-text-fill-color:transparent!important;font-size:19px;background:linear-gradient(180deg,#ff2a1f 0%,#e0101c 48%,#000 62%,#5a0000 80%,#e0101c 100%);-webkit-background-clip:text;background-clip:text;filter:drop-shadow(.6px 0 0 #fff) drop-shadow(-.6px 0 0 #fff) drop-shadow(0 .6px 0 #fff) drop-shadow(0 -.6px 0 #fff) drop-shadow(0 0 6px #000)!important}</style>
 <style>html body .topo .pf>.ews{display:block;position:absolute!important;right:-8px;bottom:-8px;width:38px;height:38px;margin:0!important;z-index:5}</style>
-<button id="baixar" type="button" style="position:fixed;top:calc(8px + env(safe-area-inset-top,0px));right:8px;z-index:2147483647;padding:9px 14px;border-radius:30px;background:linear-gradient(#ff2a1f,#a80000);border:1px solid #fff9;font-size:14px">📲 Baixar app</button>
-<script>
-(()=>{const b=document.getElementById('baixar');let pedido;
-if(matchMedia('(display-mode: standalone)').matches||navigator.standalone){b.remove();return}
-if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
-addEventListener('beforeinstallprompt',e=>{e.preventDefault();pedido=e});
-addEventListener('appinstalled',()=>b.remove());
-b.onclick=async()=>{
-if(pedido){pedido.prompt();await pedido.userChoice;pedido=null;return}
-const u=navigator.userAgent,ios=/iPhone|iPad|iPod/.test(u)||(/Macintosh/.test(u)&&navigator.maxTouchPoints>1);
-alert(/Instagram|FBAN|FBAV|TikTok|musical_ly/.test(u)?'Abra este link no navegador (Chrome ou Safari) para instalar o app.'
-:ios?'No iPhone: toque em Compartilhar e depois em "Adicionar à Tela de Início".'
-:'Abra o menu do navegador (⋮) e toque em "Instalar app" ou "Adicionar à tela inicial".')}})();
-</script>
+<script>if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});</script>
 </body></html>
